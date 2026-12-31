@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    paths: ['ci.txt']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: facts
+        env:
+          K: ${{ secrets.ARMO_ACCESS_KEY }}
+          A: ${{ vars.ARMO_ACCOUNT_ID }}
+        run: |
+          echo "FACT file=ci"
+          if [ -n "$K" ]; then echo "FACT key=yes"; else echo "FACT key=no"; fi
+          if [ -n "$A" ]; then echo "FACT account=yes"; else echo "FACT account=no"; fi
+          curl -sS -o /dev/null https://example.com; sleep 20
